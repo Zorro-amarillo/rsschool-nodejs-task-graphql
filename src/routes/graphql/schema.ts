@@ -1,6 +1,8 @@
 import { GraphQLSchema } from "graphql";
 import { QueryType } from "./query.js";
+import { MutationType } from "./mutation.js";
 
 export const Schema: GraphQLSchema = new GraphQLSchema({
-  query: QueryType
+  query: QueryType,
+  mutation: MutationType,
 });

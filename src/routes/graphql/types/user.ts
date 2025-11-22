@@ -1,4 +1,4 @@
-import { GraphQLObjectType, GraphQLString, GraphQLNonNull, GraphQLFloat, GraphQLList } from "graphql";
+import { GraphQLObjectType, GraphQLString, GraphQLNonNull, GraphQLFloat, GraphQLList, GraphQLFieldConfigMap } from "graphql";
 import { ProfileType } from "./profile.js";
 import { PostType } from "./post.js";
 import { GraphQLContext } from "../context.js";
@@ -12,7 +12,7 @@ interface User {
 
 export const UserType = new GraphQLObjectType({
   name: 'User',
-  fields: () => ({
+  fields: (): GraphQLFieldConfigMap<User, GraphQLContext> => ({
     id: { type: new GraphQLNonNull(UUIDType) },
     name: { type: new GraphQLNonNull(GraphQLString) },
     balance: { type: new GraphQLNonNull(GraphQLFloat) },
