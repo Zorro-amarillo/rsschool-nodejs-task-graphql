@@ -2,6 +2,7 @@ import { GraphQLList, GraphQLObjectType } from "graphql";
 import { GraphQLContext } from "./context.js";
 import { MemberTypeType } from "./types/member-type.js";
 import { UserType } from "./types/user.js";
+import { PostType } from "./types/post.js";
 
 export const QueryType = new GraphQLObjectType({
   name: 'Query',
@@ -19,5 +20,12 @@ export const QueryType = new GraphQLObjectType({
         return await context.prisma.user.findMany();
       }
     },
+
+    posts: {
+      type: new GraphQLList(PostType),
+      resolve: async (_parent, _args, context: GraphQLContext) => {
+        return await context.prisma.post.findMany();
+      }
+    }
   })
 });
