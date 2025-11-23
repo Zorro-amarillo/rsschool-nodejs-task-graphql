@@ -8,7 +8,7 @@ export interface CreateUserArgs {
 }
 
 export const CreateUserInput = new GraphQLInputObjectType({
-  name: 'CreateUser',
+  name: 'CreateUserInput',
   fields: () => ({
     name: { type: new GraphQLNonNull(GraphQLString) },
     balance: { type: new GraphQLNonNull(GraphQLFloat) },

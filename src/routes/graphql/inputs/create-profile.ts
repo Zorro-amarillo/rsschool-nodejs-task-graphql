@@ -11,7 +11,7 @@ export interface CreateProfileArgs {
 }
 
 export const CreateProfileInput = new GraphQLInputObjectType({
-  name: 'CreateProfile',
+  name: 'CreateProfileInput',
   fields: () => ({
     isMale: { type: new GraphQLNonNull(GraphQLBoolean) },
     yearOfBirth: { type: new GraphQLNonNull(GraphQLInt) },

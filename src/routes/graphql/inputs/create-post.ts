@@ -10,7 +10,7 @@ export interface CreatePostArgs {
 }
 
 export const CreatePostInput = new GraphQLInputObjectType({
-  name: 'CreatePost',
+  name: 'CreatePostInput',
   fields: () => ({
     title: { type: new GraphQLNonNull(GraphQLString) },
     content: { type: new GraphQLNonNull(GraphQLString) },
